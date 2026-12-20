@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A personal portfolio website for Srishti Rawat, built with React, TypeScript, and Tailwind CSS. Features dark/light theme, scroll-spy navigation, and Framer Motion animations. Deployed to AWS EC2 via Docker.
+A personal portfolio website for Srishti Rawat, built with React, TypeScript, Vite, and CSS. Deployed to AWS EC2 via Docker.
 
 ## Commands
 
@@ -24,29 +24,12 @@ docker build -t srishti-portfolio .
 
 ## Architecture
 
-### Component Structure
-- `src/App.tsx` - Main app, renders all sections in order
-- `src/components/sections/` - Page sections: Hero, About, Skills, Experience, Contact
-- `src/components/ui/` - Reusable UI: Button, Card, SectionWrapper, ThemeToggle
-- `src/components/layout/` - Navbar (with scroll-spy), Footer
-- `src/components/animations/ScrollReveal.tsx` - Animation wrapper using Framer Motion
-
-### State & Data
-- `src/context/ThemeContext.tsx` - Dark/light theme provider (wraps entire app)
-- `src/data/portfolio-data.ts` - All portfolio content (TypeScript object, not JSON)
-- `src/hooks/useScrollSpy.ts` - Tracks active section for navigation highlighting
-
-### Path Aliases
-```typescript
-@/*       → src/*
-@public/* → public/*
-```
-
-### Key Patterns
-- TypeScript strict mode enabled with `noUnusedLocals` and `noUnusedParameters`
-- Tailwind CSS 4 for styling (no separate config file needed with Vite plugin)
-- All sections wrapped in `SectionWrapper` for consistent spacing and IDs
-- `ScrollReveal` component for fade-in animations on scroll
+- `src/App.tsx` assembles the Studio homepage.
+- `src/studio/Intro.tsx` renders navigation, the hero and projects. `Desk.tsx` handles the hidden interactions.
+- `src/studio/Sections.tsx` renders experience, about, tools, certifications, education and contact.
+- `src/data/portfolio-data.ts` holds links, work history, tools and credentials.
+- `src/index.css` sets shared styles. `src/studio/intro.css` and `src/studio/sections.css` handle responsive layouts and motion.
+- `src/studio/art/` contains illustrations and `public/` contains the favicon and downloadable résumé.
 
 ## Deployment
 

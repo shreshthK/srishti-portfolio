@@ -1,24 +1,18 @@
 # Srishti Rawat - Portfolio Website
 
-A modern, responsive portfolio website showcasing professional experience, skills, and achievements. Built with React, TypeScript, and Tailwind CSS.
+A modern, responsive portfolio website showcasing professional experience, skills, and achievements. Built with React, TypeScript, and CSS.
 
-## 🚀 Features
+## Studio
 
-- **Responsive Design**: Fully responsive layout that works seamlessly across all devices
-- **Dark/Light Theme**: Toggle between dark and light themes for better user experience
-- **Smooth Animations**: Interactive animations powered by Framer Motion
-- **Scroll Spy Navigation**: Active section highlighting in the navigation bar
-- **Modern UI/UX**: Clean, professional design with smooth transitions
-- **Performance Optimized**: Fast loading times with Vite build tool
-- **Docker Support**: Easy deployment with Docker and Nginx
+The homepage showcases Srishti’s implementation consulting work and independent AI projects. The illustrated desk hides three interactions. The postcard, toolbox and career timeline support keyboard and touch controls. Motion follows the visitor’s reduced-motion setting.
 
 ## 🛠️ Tech Stack
 
 - **Frontend Framework**: React 18
 - **Language**: TypeScript
 - **Build Tool**: Vite
-- **Styling**: Tailwind CSS 4
-- **Animations**: Framer Motion
+- **Styling**: CSS
+- **Animations**: CSS transitions and keyframes
 - **Icons**: React Icons
 - **Linting**: ESLint
 - **Deployment**: Docker + Nginx
@@ -35,13 +29,13 @@ A modern, responsive portfolio website showcasing professional experience, skill
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
+git clone https://github.com/shreshthK/srishti-portfolio.git
 cd srishti-portfolio
 ```
 
 2. Install dependencies:
 ```bash
-npm install
+npm ci
 ```
 
 ### Development
@@ -150,31 +144,15 @@ docker build -t srishti-portfolio .
 docker run -d -p 80:80 srishti-portfolio
 ```
 
-## 📁 Project Structure
+## Editing Studio
 
-```
-srishti-portfolio/
-├── src/
-│   ├── components/
-│   │   ├── animations/      # Animation components
-│   │   ├── layout/          # Layout components (Navbar, Footer)
-│   │   ├── sections/        # Page sections (Hero, About, Skills, etc.)
-│   │   └── ui/              # Reusable UI components
-│   ├── context/             # React context providers
-│   ├── data/                # Portfolio data and content
-│   ├── hooks/               # Custom React hooks
-│   ├── App.tsx              # Main application component
-│   ├── main.tsx             # Application entry point
-│   └── index.css            # Global styles
-├── public/                  # Static assets
-├── dist/                    # Production build output
-├── Dockerfile               # Docker configuration
-├── docker-compose.yml       # Docker Compose configuration
-├── nginx.conf               # Nginx server configuration
-├── vite.config.ts           # Vite configuration
-├── tsconfig.json            # TypeScript configuration
-└── package.json             # Project dependencies and scripts
-```
+- `src/App.tsx` assembles the homepage.
+- `src/data/portfolio-data.ts` contains contact links, projects, jobs, credentials, education and tools.
+- `src/studio/Intro.tsx` and `Desk.tsx` render the header, introduction, illustration and projects.
+- `src/studio/Sections.tsx` contains the career timeline, postcard, toolbox, notebook and footer.
+- `src/index.css`, `src/studio/intro.css` and `src/studio/sections.css` style the portfolio.
+- `src/studio/art/` contains the illustrations. See [artwork notes](docs/theme-artwork.md) for their prompts.
+- `public/Srishti Rawat resume.pdf` is the downloadable résumé.
 
 ## 📝 Available Scripts
 
@@ -182,26 +160,6 @@ srishti-portfolio/
 - `npm run build` - Build for production
 - `npm run preview` - Preview production build
 - `npm run lint` - Run ESLint
-
-## 🎨 Customization
-
-To customize the portfolio content, edit the data file:
-- `src/data/portfolio-data.ts` - Contains all portfolio information including:
-  - Personal information
-  - Skills and tools
-  - Work experience
-  - Education
-  - Social links
-
-## 🌐 Sections
-
-The portfolio includes the following sections:
-
-1. **Hero** - Introduction and main call-to-action
-2. **About** - Professional bio and statistics
-3. **Skills** - Technical skills and soft skills
-4. **Experience** - Work history and achievements
-5. **Contact** - Contact form and social links
 
 ## 📄 License
 
