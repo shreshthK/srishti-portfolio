@@ -1,25 +1,24 @@
-import { Navbar } from './components/layout/Navbar'
-import { Footer } from './components/layout/Footer'
-import { Hero } from './components/sections/Hero'
-import { About } from './components/sections/About'
-import { Skills } from './components/sections/Skills'
-import { Experience } from './components/sections/Experience'
-import { Contact } from './components/sections/Contact'
+import { Header, Hero, Projects } from './studio/Intro'
+import { Experience, About, Toolbox, Notebook, Contact } from './studio/Sections'
+import '@fontsource-variable/dm-sans'
+import '@fontsource-variable/bricolage-grotesque'
+import '@fontsource/caveat/latin-600.css'
+import './studio/intro.css'
+import './studio/sections.css'
 
-function App() {
+export default function App() {
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-background)' }}>
-      <Navbar />
+    <div className="studio" id="home">
+      <Header />
       <main>
         <Hero />
-        <About />
-        <Skills />
+        <Projects />
         <Experience />
-        <Contact />
+        <About />
+        <Toolbox />
+        <Notebook />
       </main>
-      <Footer />
+      <Contact />
     </div>
   )
 }
-
-export default App
